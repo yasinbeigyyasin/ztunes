@@ -83,21 +83,19 @@ jobs:
           pnpm build
 
       - name: Initialize Tauri Android project
-        working-directory: ui
-        run: pnpm exec tauri android init --ci
+        run: ./ui/node_modules/.bin/tauri android init --ci
 
       - name: Configure Android WebView (cookies & clean login)
         shell: bash
         run: |
-          # Ensure AndroidManifest has INTERNET and ACCESS_NETWORK_STATE permissions and cleartext localhost for loopback audio proxy
+          # Ensure AndroidManifest has cleartext localhost for loopback audio proxy
           MANIFEST="src-tauri/gen/android/app/src/main/AndroidManifest.xml"
           if [ -f "$MANIFEST" ]; then
             sed -i 's/<application/<application android:usesCleartextTraffic="true"/' "$MANIFEST"
           fi
 
       - name: Build Android APK (aarch64)
-        working-directory: ui
-        run: pnpm exec tauri android build --apk --target aarch64
+        run: ./ui/node_modules/.bin/tauri android build --apk --target aarch64
 
       - name: Stage APK
         shell: bash
