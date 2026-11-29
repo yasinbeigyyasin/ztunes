@@ -1,9 +1,9 @@
-# Builds, signs, notarizes and publishes the macOS release: Spotless-<version>.dmg (plus the stable
-# Spotless.dmg the website links to) and the auto-update files (latest.json, the .app.tar.gz and
+# Builds, signs, notarizes and publishes the macOS release: Ztunes-<version>.dmg (plus the stable
+# Ztunes.dmg the website links to) and the auto-update files (latest.json, the .app.tar.gz and
 # its .sig) on the GitHub Release for the tag. It runs scripts/release-mac.sh, the same script
 # used for local releases, so the two cannot drift apart.
 #
-# Start it by pushing a tag:  git tag -a v1.0.1 -m "Spotless 1.0.1" && git push origin v1.0.1
+# Start it by pushing a tag:  git tag -a v1.0.1 -m "Ztunes 1.0.1" && git push origin v1.0.1
 # or from the Actions tab (Release macOS > Run workflow) with a tag name. A dispatch for a tag
 # that does not exist yet builds the chosen branch and creates the tag on it when publishing.
 # The tag must equal "v" + the version in src-tauri/tauri.conf.json and Cargo.toml.
@@ -131,7 +131,7 @@ jobs:
               && [ -s "$NOTES" ]; then
               src="GitHub's generated notes"
             else
-              echo "Spotless $VERSION" > "$NOTES"; src="a default line"
+              echo "Ztunes $VERSION" > "$NOTES"; src="a default line"
             fi
           fi
           echo "release notes from $src:"; cat "$NOTES"
@@ -242,8 +242,8 @@ jobs:
       - name: Verify the result
         run: |
           set -euo pipefail
-          APP="$OUT/Spotless.app"
-          DMG="$OUT/Spotless-$VERSION.dmg"
+          APP="$OUT/Ztunes.app"
+          DMG="$OUT/Ztunes-$VERSION.dmg"
           codesign --verify --deep --strict --verbose=2 "$APP"
           spctl --assess --type execute --verbose=2 "$APP"
           spctl --assess --type open --context context:primary-signature --verbose=2 "$DMG"
@@ -257,7 +257,7 @@ jobs:
       # Also kept as a run artifact for a few days, for a look before or without the release.
       - uses: actions/upload-artifact@v4
         with:
-          name: Spotless-${{ env.VERSION }}-macos
+          name: Ztunes-${{ env.VERSION }}-macos
           path: |
             ${{ runner.temp }}/dist/*.dmg
             ${{ runner.temp }}/dist/*.app.tar.gz
@@ -273,10 +273,10 @@ jobs:
         run: |
           set -euo pipefail
           ASSETS=(
-            "$OUT/Spotless-$VERSION.dmg"
-            "$OUT/Spotless.dmg"
-            "$OUT/Spotless_${VERSION}_universal.app.tar.gz"
-            "$OUT/Spotless_${VERSION}_universal.app.tar.gz.sig"
+            "$OUT/Ztunes-$VERSION.dmg"
+            "$OUT/Ztunes.dmg"
+            "$OUT/Ztunes_${VERSION}_universal.app.tar.gz"
+            "$OUT/Ztunes_${VERSION}_universal.app.tar.gz.sig"
           )
           for f in "${ASSETS[@]}" "$OUT/latest.json"; do
             [ -s "$f" ] || { echo "::error::missing release asset $f"; exit 1; }
@@ -289,7 +289,7 @@ jobs:
               gh release edit "$TAG" --draft=false
             fi
           else
-            args=(--draft --title "Spotless $VERSION" --notes-file "$NOTES_FILE")
+            args=(--draft --title "Ztunes $VERSION" --notes-file "$NOTES_FILE")
             [ "$PRERELEASE" = true ] && args+=(--prerelease)
             [ -n "$TARGET_SHA" ] && args+=(--target "$TARGET_SHA")
             gh release create "$TAG" "${args[@]}" "${ASSETS[@]}" "$OUT/latest.json"
@@ -299,7 +299,7 @@ jobs:
               gh release edit "$TAG" --draft=false --latest
             fi
           fi
-          echo "### Spotless $VERSION released" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Ztunes $VERSION released" >> "$GITHUB_STEP_SUMMARY"
           gh release view "$TAG" --json url --jq .url >> "$GITHUB_STEP_SUMMARY"
 
       - name: Clean up keychain and keys
