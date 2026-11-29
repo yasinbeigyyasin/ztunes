@@ -237,7 +237,7 @@ struct ImportReviewStep: View {
                 .accessibilityHidden(true)
             OnboardHeader(title: "\(flow.readyCount.formatted()) songs matched", line: flow.addsLine, center: true)
             if missing > 0 {
-                Text("\(missing) \(missing == 1 ? "isn't" : "aren't") on YouTube Music and will be left out.")
+                Text("\(missing) \(missing == 1 ? "isn't" : "aren't") available and will be left out.")
                     .font(Typo.font(14)).foregroundStyle(Palette.dim).multilineTextAlignment(.center)
                     .padding(.top, Space.m)
             }
@@ -281,7 +281,7 @@ struct ImportReviewStep: View {
                         Chip(title: "On this iPhone", selected: !flow.onAccount) { flow.onAccount = false }
                             .accessibilityIdentifier("import-where-device")
                             .accessibilityAddTraits(!flow.onAccount ? .isSelected : [])
-                        Chip(title: "On YouTube Music", selected: flow.onAccount) { flow.onAccount = true }
+                        Chip(title: "On your account", selected: flow.onAccount) { flow.onAccount = true }
                             .accessibilityIdentifier("import-where-account")
                             .accessibilityAddTraits(flow.onAccount ? .isSelected : [])
                     }
@@ -308,7 +308,7 @@ struct ImportCheckStep: View {
                 OnboardHeader(title: "Check your songs", line: "Tap a song to pick a different match.")
                     .padding(.horizontal, Space.xl).padding(.top, Space.s).padding(.bottom, Space.l)
                 section("check", "Not sure")
-                section("missing", "Not on YouTube Music")
+                section("missing", "Not found")
                 section("matched", "Matched")
                 if flow.rowsLoading {
                     ProgressView().tint(Palette.subdued).frame(maxWidth: .infinity).padding(.vertical, Space.xl)
@@ -503,11 +503,11 @@ struct ImportChooseSheet: View {
     private var searchField: some View {
         HStack(spacing: Space.s) {
             Icon(name: "magnifying-glass", size: 18).foregroundStyle(Palette.subdued)
-            TextField("", text: $query, prompt: Text("Search YouTube Music").foregroundStyle(Palette.subdued))
+            TextField("", text: $query, prompt: Text("Search Ztunes").foregroundStyle(Palette.subdued))
                 .font(Typo.font(14)).focused($focused).submitLabel(.search).tint(Palette.accent)
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
                 .onSubmit { Task { await search() } }
-                .accessibilityLabel("Search YouTube Music")
+                .accessibilityLabel("Search Ztunes")
                 .accessibilityIdentifier("import-search")
             if searching { ProgressView().tint(Palette.subdued) } else if !query.isEmpty {
                 Button { query = ""; results = nil } label: { Icon(name: "x", size: 16).foregroundStyle(Palette.subdued) }

@@ -213,7 +213,7 @@ struct YouTubeSignInSheet: View {
         let store = app.account
         VStack(spacing: 0) {
             ZStack {
-                Text(store.identities.isEmpty ? "Sign in to YouTube Music" : "Choose a channel").font(Typo.font(16, .bold))
+                Text(store.identities.isEmpty ? "Sign in" : "Choose a profile").font(Typo.font(16, .bold))
                 HStack {
                     Button("Cancel") { dismiss() }.font(Typo.font(15)).accessibilityIdentifier("signin-cancel")
                     Spacer()
@@ -238,7 +238,7 @@ struct YouTubeSignInSheet: View {
                         if store.identities.isEmpty { finish() }
                         return true
                     } catch {
-                        failed = "Google signed you in, but YouTube Music didn't accept the session. Try again in a moment."
+                        failed = "Sign-in didn't complete. Try again in a moment."
                         return true
                     }
                 }
@@ -263,7 +263,7 @@ private struct ChannelPicker: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                SettingsNote(text: "This Google account has more than one YouTube channel. Pick the one Spotless should use.")
+                SettingsNote(text: "This account has more than one profile. Pick the one Ztunes should use.")
                     .padding(.vertical, Space.s)
                 ForEach(app.account.identities) { idn in
                     Button {

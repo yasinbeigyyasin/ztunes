@@ -87,7 +87,7 @@ const GLYPHS: Record<string, [number, string]> = {
 
 const BANDS = ['#3b3f8f', '#7a3b69', '#2f6f73', '#8a5a2b', '#4b6b3a', '#5a4a8a', '#8c3f3f', '#2f5d8a', '#6b5b3e', '#3f6f5a'];
 // The Spotless mark, as mfy.rs SPOTLESS_MARK draws it (rewritten by scripts/brand/gen-brand.py ship).
-const MARK = '<g transform="translate(22.00 22.00) scale(0.6000)"><circle cx="50" cy="50" r="40" fill="#FF2D7A"/><path fill="#000000" d="M43.70 62.08A9.520 6.944 -22.0 0 1 37.48 72.09A9.520 6.944 -22.0 0 1 26.05 69.22A9.520 6.944 -22.0 0 1 32.27 59.21A9.520 6.944 -22.0 0 1 43.70 62.08ZM66.66 55.92A9.520 6.944 -22.0 0 1 60.44 65.93A9.520 6.944 -22.0 0 1 49.01 63.06A9.520 6.944 -22.0 0 1 55.23 53.05A9.520 6.944 -22.0 0 1 66.66 55.92ZM39.71 32.61L44.08 32.61L44.08 64.05L39.71 64.72ZM62.67 26.45L67.04 26.45L67.04 57.89L62.67 58.56ZM39.71 28.13L67.04 20.80L67.04 29.76L39.71 37.09Z"/></g>'; // gen-brand
+const MARK = '<g transform="translate(22.00 22.00) scale(0.6000)"><circle cx="50" cy="50" r="40" fill="#D94C4C"/><path fill="#000000" d="M43.70 62.08A9.520 6.944 -22.0 0 1 37.48 72.09A9.520 6.944 -22.0 0 1 26.05 69.22A9.520 6.944 -22.0 0 1 32.27 59.21A9.520 6.944 -22.0 0 1 43.70 62.08ZM66.66 55.92A9.520 6.944 -22.0 0 1 60.44 65.93A9.520 6.944 -22.0 0 1 49.01 63.06A9.520 6.944 -22.0 0 1 55.23 53.05A9.520 6.944 -22.0 0 1 66.66 55.92ZM39.71 32.61L44.08 32.61L44.08 64.05L39.71 64.72ZM62.67 26.45L67.04 26.45L67.04 57.89L62.67 58.56ZM39.71 28.13L67.04 20.80L67.04 29.76L39.71 37.09Z"/></g>'; // gen-brand
 const f1 = (v: number) => v.toFixed(1);
 const glyph = (c: string): [number, string] => GLYPHS[c] ?? [234, ''];
 const textWidth = (s: string, size: number) => ([...s].reduce((a, c) => a + glyph(c)[0], 0) * size) / 1000;

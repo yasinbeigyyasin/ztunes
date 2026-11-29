@@ -86,7 +86,7 @@ extension Router {
             do { resolved = try await app.core.importResolve(link: link) } catch {
                 // Not a link the core reads (a short spotify.link, say): the import knows more.
                 if (error as? CoreFailure)?.message == "not_spotify" { return toImport() }
-                return app.showToast("Couldn't find that on YouTube Music")
+                return app.showToast("Couldn't find that")
             }
             switch resolved {
             case .playlist: toImport()

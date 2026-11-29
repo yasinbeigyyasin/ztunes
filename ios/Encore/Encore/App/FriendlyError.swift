@@ -14,7 +14,7 @@ let errorLog = Logger(subsystem: "app.spotlessmusic.ios", category: "error")
 enum FriendlyError {
     /// Plain-language wording for each failure family (`DEFAULT_ERROR_WORDS` on the desktop).
     struct Words: Equatable {
-        var unreachable = "Can't reach YouTube Music. Check your connection."
+        var unreachable = "Can't reach the service. Check your connection."
         var rateLimited = "YouTube is busy right now. Try again in a moment."
         var signIn = "Sign in to do that."
         var forbidden = "YouTube didn't allow that."

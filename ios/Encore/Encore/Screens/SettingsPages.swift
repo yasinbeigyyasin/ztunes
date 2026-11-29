@@ -45,18 +45,18 @@ private struct AccountSettings: View {
             ProfileAvatar(size: 48)
             VStack(alignment: .leading, spacing: 3) {
                 Text(app.localUser).font(Typo.font(16, .bold))
-                Text(store.signedIn ? "Signed in to YouTube Music" : "Local profile")
+                Text(store.signedIn ? "Signed in" : "Local profile")
                     .font(Typo.font(13)).foregroundStyle(Palette.subdued)
             }
         }
         .padding(.horizontal, Space.gutter).padding(.vertical, Space.s)
-        SettingsNote(text: "Spotless works without an account. Your library, likes and history are stored on this iPhone.")
-        SettingsHeader(title: "YouTube account")
+        SettingsNote(text: "Ztunes works without an account. Your library, likes and history are stored on this iPhone.")
+        SettingsHeader(title: "Account")
         if store.signedIn {
             HStack(spacing: Space.m) {
                 AccountPhoto(url: a.thumbnail, name: a.displayName ?? "Y", size: 40)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(a.displayName ?? "YouTube account").font(Typo.font(16))
+                    Text(a.displayName ?? "Account").font(Typo.font(16))
                     if let sub = a.handle ?? a.email, sub != a.displayName {
                         Text(sub).font(Typo.font(13)).foregroundStyle(Palette.subdued)
                     }
@@ -66,16 +66,16 @@ private struct AccountSettings: View {
             .padding(.horizontal, Space.gutter).frame(minHeight: 56)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("youtube-account")
-            SettingsNote(text: "Your YouTube Music likes, playlists and subscriptions work here. Sign out to go back to this iPhone's library only.")
+            SettingsNote(text: "Your synced likes, playlists and subscriptions work here. Sign out to go back to this iPhone's library only.")
             pill("Sign out", id: "youtube-signout") { confirmSignOut = true }
         } else if a.signedIn && a.selectionRequired == true {
-            SettingsNote(text: "Signed in to Google. Pick which YouTube channel to use.")
-            pill("Choose a channel", id: "youtube-choose") {
+            SettingsNote(text: "Signed in. Pick which profile to use.")
+            pill("Choose a profile", id: "youtube-choose") {
                 Task { store.identities = (try? await app.core.asAccount?.accountIdentities()) ?? []; store.signInOpen = true }
             }
         } else {
-            SettingsNote(text: "Optional. Sign in to bring your YouTube Music likes, playlists and subscriptions. You sign in on Google's own page; Spotless never sees your password.")
-            pill("Sign in to YouTube Music", id: "youtube-signin") { store.signInOpen = true }
+            SettingsNote(text: "Optional. Sign in to bring your likes, playlists and subscriptions. Ztunes never sees your password.")
+            pill("Sign in", id: "youtube-signin") { store.signInOpen = true }
         }
         SettingsHeader(title: "Import and export")
         SettingsNavRow(icon: "download-simple", title: "Import from Spotify", subtitle: "Playlists, Liked Songs and listening history") {
@@ -84,12 +84,12 @@ private struct AccountSettings: View {
         ExportLibraryRow()
         Color.clear.frame(height: 0)
             .sheet(isPresented: $store.signInOpen) { YouTubeSignInSheet().environment(app) }
-            .confirmationDialog("Sign out of YouTube?", isPresented: $confirmSignOut, titleVisibility: .visible) {
+            .confirmationDialog("Sign out of your account?", isPresented: $confirmSignOut, titleVisibility: .visible) {
                 Button("Sign out", role: .destructive) {
                     Task {
                         do {
                             try await app.account.signOut()
-                            app.showToast("Signed out of YouTube")
+                            app.showToast("Signed out")
                         } catch { app.showToast("Couldn't sign out. Try again.") }
                     }
                 }
@@ -203,7 +203,7 @@ private struct PrivacySettings: View {
         SettingsToggleRow(title: "Private session", subtitle: "Plays in a private session don't shape your Home, Made for you or Recently played.",
                           isOn: Binding(get: { s.smart.privateSession }, set: { s.setPrivateSession($0) }))
         SettingsHeader(title: "Listening history")
-        SettingsNote(text: "Your listening history stays on this iPhone. Spotless uses it only to build Home, Made for you and Smart Shuffle; nothing is sent anywhere.")
+        SettingsNote(text: "Your listening history stays on this iPhone. Ztunes uses it only to build Home, Made for you and Smart Shuffle; nothing is sent anywhere.")
         SettingsNavRow(icon: "clock-counter-clockwise", title: "Recents", subtitle: "What you've played lately, and your top artists") {
             app.router.push(.history)
         }
@@ -286,7 +286,7 @@ private struct QualitySettings: View {
         SettingsRadioRow(title: "Normal", subtitle: "Smaller files, up to about 128 kbit/s", selected: d.snapshot.quality == "LOW") {
             d.snapshot.quality = "LOW"; d.set(DownloadSettingsPatch(quality: "LOW"))
         }
-        SettingsRadioRow(title: "High", subtitle: "Best quality YouTube offers, about 160 kbit/s", selected: d.snapshot.quality != "LOW") {
+        SettingsRadioRow(title: "High", subtitle: "Best available quality, about 160 kbit/s", selected: d.snapshot.quality != "LOW") {
             d.snapshot.quality = "HIGH"; d.set(DownloadSettingsPatch(quality: "HIGH"))
         }
         SettingsToggleRow(title: "Download using cellular", subtitle: "Recommended setting: Off",
@@ -389,14 +389,8 @@ private struct AboutSettings: View {
         return "\(i?["CFBundleShortVersionString"] as? String ?? "0.1.0") (\(i?["CFBundleVersion"] as? String ?? "1"))"
     }
     private let credits: [(String, String)] = [
-        ("YouTube Music", "Catalogue, artwork and audio"),
-        ("mpv and MPVKit", "Audio playback (LGPL/GPL)"),
-        ("UniFFI", "Rust core bindings (MPL-2.0)"),
-        ("SponsorBlock", "Skipping sponsor segments in episodes (CC BY-NC-SA)"),
-        ("iTunes Search API", "Podcast directory"),
-        ("Phosphor Icons", "Icons (MIT)"),
-        ("Figtree", "Typeface (OFL)"),
-        ("swift-snapshot-testing", "Screen tests (MIT)"),
+        ("Developer", "Yasin Beigy"),
+        ("Designer", "Yasin Beigy"),
     ]
 
     var body: some View {
@@ -406,21 +400,15 @@ private struct AboutSettings: View {
             Text(version).font(Typo.font(14)).foregroundStyle(Palette.subdued)
         }
         .padding(.horizontal, Space.gutter).frame(minHeight: 56)
-        SettingsNote(text: "Spotless is free and open source software under the GPL-3.0. No ads, no account.")
+        SettingsNote(text: "Ztunes is free and open source software under the GPL-3.0. No ads, no account.")
         SettingsHeader(title: "Credits")
-        ForEach(credits, id: \.0) { name, what in
-            VStack(alignment: .leading, spacing: 3) {
+        ForEach(credits, id: \.0) { role, name in
+            HStack {
+                Text(role).font(Typo.font(16)).foregroundStyle(Palette.subdued)
+                Spacer()
                 Text(name).font(Typo.font(16))
-                Text(what).font(Typo.font(13)).foregroundStyle(Palette.subdued)
             }
-            .padding(.horizontal, Space.gutter).frame(minHeight: 56, alignment: .leading)
-        }
-        SettingsHeader(title: "Legal")
-        SettingsNavRow(icon: "file-text", title: "Licenses", subtitle: "Third-party software notices") {
-            if let u = URL(string: "https://www.gnu.org/licenses/gpl-3.0.html") { UIApplication.shared.open(u) }
-        }
-        SettingsNavRow(icon: "code", title: "Source code", subtitle: "GPL-3.0") {
-            if let u = URL(string: "https://github.com/fjenn") { UIApplication.shared.open(u) }
+            .padding(.horizontal, Space.gutter).frame(minHeight: 48)
         }
     }
 }

@@ -31,14 +31,14 @@
 <Modal bind:open={aboutRecs.open} title="About recommendations" width={544}>
 	<div class="-mx-6 max-h-[50vh] overflow-y-auto px-6 text-base leading-6 text-text-subdued">
 		<p>
-			Spotless's recommendations help you find music you'll love: your mixes, Weekly Discoveries,
+			Ztunes's recommendations help you find music you'll love: your mixes, Weekly Discoveries,
 			New Release Mix, Smart Shuffle, radio and autoplay.
 		</p>
 		<p class="mt-4">
 			They're worked out on {THIS_DEVICE}, from your own listening: what you play and how often, the
 			songs you like, what you skip, what's in your playlists, the artists you follow, and any
-			listening history you imported from Spotify. That history stays on {THIS_DEVICE}. Spotless only asks
-			YouTube Music for songs related to a few of the tracks you play, then picks and orders them
+			listening history you imported from Spotify. That history stays on {THIS_DEVICE}. Ztunes only looks up
+			songs related to a few of the tracks you play, then picks and orders them
 			here. There are no ads and no paid promotion in your recommendations.
 		</p>
 		<h3 class="mt-6 text-base font-bold text-white">You're in control</h3>

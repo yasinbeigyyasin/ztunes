@@ -190,7 +190,7 @@
 	// ── end stream: parity3 ──
 	const ownerName = $derived(
 		mfy ? `Made for ${madeForName()}` :
-		isLiked || own ? yourName() : (playlistAuthor(pl?.subtitle) ?? 'YouTube Music')
+		isLiked || own ? yourName() : (playlistAuthor(pl?.subtitle) ?? 'Ztunes')
 	);
 	const remoteCount = $derived.by(() => {
 		const m = /([\d,.]+)\s*(songs?|tracks?)/i.exec(pl?.subtitle ?? '');
@@ -604,7 +604,7 @@
 	{#if useMosaic}<Mosaic {covers} />{:else if headerSrc}<img src={headerSrc} alt="" class="size-full object-cover" onerror={headerFailed} />{/if}
 {/snippet}
 
-<svelte:head><title>{title || 'Playlist'} | Spotless</title></svelte:head>
+<svelte:head><title>{title || 'Playlist'} | Ztunes</title></svelte:head>
 
 {#if loading && !pl}
 	<div class="relative">

@@ -1309,7 +1309,7 @@ export function installDevMock() {
 	w.__ENCORE_DEVMOCK__ = { db, player, podcasts, settings, handlers, emit, downloads: dl.control };
 	console.info(
 		`%c[devmock]%c browser mock backend on: ${pool.length} songs, ${db.playlists.length} playlists, ${Object.keys(fx).length} fixtures. Inspect window.__ENCORE_DEVMOCK__.`,
-		'color:#ff2d7a;font-weight:bold',
+		'color:#d94c4c;font-weight:bold',
 		''
 	);
 }

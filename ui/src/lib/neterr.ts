@@ -67,7 +67,7 @@ export type ErrorWords = {
 };
 
 export const DEFAULT_ERROR_WORDS: ErrorWords = {
-	unreachable: "Can't reach YouTube Music. Check your connection.",
+	unreachable: "Can't reach the service. Check your connection.",
 	rateLimited: 'YouTube is busy right now. Try again in a moment.',
 	signIn: 'Sign in to do that.',
 	forbidden: "YouTube didn't allow that.",

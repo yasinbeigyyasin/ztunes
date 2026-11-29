@@ -139,7 +139,7 @@
 		<Icon icon={WarningCircleIcon} size={24} fill />
 		<span class="min-w-0">
 			<span class="font-bold">Playback isn't working right now.</span>
-			A Spotless update may fix it.
+			A Ztunes update may fix it.
 		</span>
 		<button
 			type="button"

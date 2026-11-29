@@ -16,13 +16,13 @@
 <!-- Bottom-left: the sign-in window sits over the middle of this one. -->
 <Modal
 	bind:open
-	title="Sign in to YouTube Music"
+	title="Sign in"
 	width={360}
 	panelClass="!top-auto !bottom-6 !left-6 !translate-x-0 !translate-y-0"
 	onClose={cancelSignIn}
 >
 	{#if ui.signIn.kind === 'failed'}
-		<p class="text-sm text-text-subdued">Spotless isn't signed in.</p>
+		<p class="text-sm text-text-subdued">Ztunes isn't signed in.</p>
 		<p class="mt-2 text-sm text-white">{ui.signIn.message}</p>
 	{:else}
 		<div class="flex items-center gap-3">
@@ -33,7 +33,7 @@
 			<p class="text-sm text-white">Signing in…</p>
 		</div>
 		<p class="mt-3 text-sm text-text-subdued">
-			Sign in to Google in the window in front. Spotless picks up your YouTube Music account as soon
+			Sign in in the window in front. Ztunes picks up your account as soon
 			as you're in, and closes it.
 		</p>
 	{/if}
