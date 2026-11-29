@@ -122,14 +122,14 @@
 	// Ask first, as the iPhone does: signing out drops the YouTube playlists and recommendations.
 	async function signOut() {
 		const ok = await confirmDialog({
-			title: 'Sign out of YouTube?',
+			title: 'Sign out of your account?',
 			body: `Your library on ${THIS_DEVICE} stays as it is.`,
 			confirmLabel: 'Sign out'
 		});
 		if (!ok) return;
 		try {
 			await api.signOut();
-			toast.success('Signed out of YouTube');
+			toast.success('Signed out');
 		} catch {
 			toast.error("Couldn't sign out. Try again.");
 		}
@@ -263,7 +263,7 @@
 	async function clearCache() {
 		const ok = await confirmDialog({
 			title: 'Clear cache?',
-			body: 'Songs will load from YouTube again the next time you play them. Your library and downloads are not affected.',
+			body: 'Songs will load online again the next time you play them. Your library and downloads are not affected.',
 			confirmLabel: 'Clear cache'
 		});
 		if (!ok) return;
@@ -349,17 +349,9 @@
 		noMatch = !!q && !any;
 	});
 
-	const CREDITS: { name: string; what: string; licence: string; url: string }[] = [
-		{ name: 'Limusic', what: 'The app Spotless is built on', licence: 'GPL-3.0', url: 'https://github.com/SimoHypers/limusic' },
-		{ name: 'SponsorBlock', what: 'Skip segments in podcast episodes', licence: 'CC BY-NC-SA 4.0', url: 'https://sponsor.ajay.app' },
-		{ name: 'LRCLIB', what: 'Synced lyrics', licence: 'Open database', url: 'https://lrclib.net' },
-		{ name: 'mpv', what: 'Audio playback (libmpv)', licence: 'LGPL-2.1+', url: 'https://mpv.io' },
-		{ name: 'Feishin and Strawberry', what: 'Equalizer presets', licence: 'GPL-3.0', url: 'https://github.com/jeffvli/feishin' },
-		{ name: 'Apple iTunes Search and Podcast Index', what: 'Podcast directory', licence: 'Public APIs', url: 'https://podcastindex.org' },
-		{ name: 'Deezer API', what: 'Explicit-content flags', licence: 'Public API', url: 'https://developers.deezer.com' },
-		{ name: 'Tauri, Svelte, bits-ui', what: 'App framework and UI', licence: 'MIT / Apache-2.0', url: 'https://tauri.app' },
-		{ name: 'Phosphor Icons', what: 'Icons', licence: 'MIT', url: 'https://phosphoricons.com' },
-		{ name: 'Figtree', what: 'Typeface', licence: 'SIL OFL 1.1', url: 'https://github.com/erikdkennedy/figtree' }
+	const CREDITS: { role: string; name: string }[] = [
+		{ role: 'Developer', name: 'Yasin Beigy' },
+		{ role: 'Designer', name: 'Yasin Beigy' }
 	];
 	const ext = (url: string) => api.openExternal(url).catch((e) => toast.error(String(e)));
 </script>
@@ -436,13 +428,13 @@
 		<!-- Account -->
 		<section data-settings-section>
 			{@render section('account', 'Account')}
-			<Row label={`Spotless works without an account. Your library, likes and history are stored on ${THIS_DEVICE}.`}>
+			<Row label={`Ztunes works without an account. Your library, likes and history are stored on ${THIS_DEVICE}.`}>
 				{#snippet control()}<span class="text-sm text-white">Local profile</span>{/snippet}
 			</Row>
 			<Row
 				label={account?.signedIn
-					? `Signed in to YouTube Music as ${account.name ?? account.email ?? 'your account'}`
-					: 'Sign in to YouTube Music (optional) to use your YouTube playlists and recommendations'}
+					? `Signed in as ${account.name ?? account.email ?? 'your account'}`
+					: 'Sign in (optional) to use your playlists and recommendations'}
 			>
 				{#snippet control()}
 					{#if account?.signedIn}
@@ -574,7 +566,7 @@
 								</div>
 							{:else}
 								<p class="px-2 text-sm text-text-subdued">
-									{local.loading ? 'Scanning…' : 'No folders yet. Add a folder of music files to play them in Spotless.'}
+									{local.loading ? 'Scanning…' : 'No folders yet. Add a folder of music files to play them in Ztunes.'}
 								</p>
 							{/each}
 							{#if local.error}<p class="px-2 text-sm text-text-negative">{local.error}</p>{/if}
@@ -701,7 +693,7 @@
 		<!-- Podcasts -->
 		<section data-settings-section>
 			{@render section('podcasts', 'Podcasts')}
-			<Row label="Skip sponsored segments in YouTube podcast episodes (SponsorBlock)">
+			<Row label="Skip sponsored segments in podcast episodes (SponsorBlock)">
 				{#snippet control()}
 					<Switch label="SponsorBlock" checked={!!pods?.sponsorblock} disabled={!pods} onchange={(v) => podSet({ sponsorblock: v })} />
 				{/snippet}
@@ -715,8 +707,8 @@
 					{/if}
 				{/snippet}
 			</Row>
-			<Row label="Play ad-free YouTube versions of podcast episodes when available">
-				{#snippet control()}<Switch label="YouTube versions of podcast episodes" checked={podTwins} onchange={setTwins} />{/snippet}
+			<Row label="Play ad-free versions of podcast episodes when available">
+				{#snippet control()}<Switch label="Ad-free versions of podcast episodes" checked={podTwins} onchange={setTwins} />{/snippet}
 			</Row>
 			<!-- stream: video-pods. The rule (and Data Saver / offline) lives in the core's podcasts::video. -->
 			<Row label="Play video podcasts as audio only (you can still switch to video)">
@@ -740,7 +732,7 @@
 		<!-- Startup and window behavior -->
 		<section data-settings-section>
 			{@render section('startup', 'Startup and window behavior')}
-			<Row label="Open Spotless automatically after you log into the computer">
+			<Row label="Open Ztunes automatically after you log into the computer">
 				{#snippet control()}
 					<Select
 						value={startup}
@@ -754,7 +746,7 @@
 					/>
 				{/snippet}
 			</Row>
-			<Row label="Close button should minimize the Spotless window">
+			<Row label="Close button should minimize the Ztunes window">
 				{#snippet control()}
 					<Switch label="Close button minimizes" checked={on('close_to_tray', true)} onchange={(v) => write('close_to_tray', String(v))} />
 				{/snippet}
@@ -795,7 +787,7 @@
 					{/snippet}
 				</Row>
 			{/if}
-			<Row label={`Cache: audio Spotless keeps on ${THIS_DEVICE} so songs start faster`}>
+			<Row label={`Cache: audio Ztunes keeps on ${THIS_DEVICE} so songs start faster`}>
 				{#snippet children()}
 					<span class="mt-0.5 block text-xs">{cacheBytes === null ? '—' : formatBytes(cacheBytes)}</span>
 				{/snippet}
@@ -842,7 +834,7 @@
 					</Pill>
 				{/snippet}
 			</Row>
-			<Row label="Spotless is free software under the GNU General Public License v3.0 or later. Audio comes from YouTube; no ads, no account.">
+			<Row label="Ztunes is free software under the GNU General Public License v3.0 or later. No ads, no account.">
 				{#snippet control()}
 					<Pill variant="outline" onclick={() => ext('https://www.gnu.org/licenses/gpl-3.0.html')}>
 						License <Icon icon={ArrowSquareOutIcon} size={16} />
@@ -852,19 +844,10 @@
 			<Row label="Credits">
 				{#snippet below()}
 					<ul class="flex flex-col">
-						{#each CREDITS as c (c.name)}
-							<li>
-								<button
-									type="button"
-									class="group flex min-h-10 w-full items-center justify-between gap-4 rounded-sm px-2 py-1 text-left hover:bg-bg-tinted"
-									onclick={() => ext(c.url)}
-								>
-									<span class="min-w-0">
-										<span class="text-sm text-white group-hover:underline">{c.name}</span>
-										<span class="text-sm text-text-subdued"> · {c.what}</span>
-									</span>
-									<span class="shrink-0 text-xs text-text-subdued">{c.licence}</span>
-								</button>
+						{#each CREDITS as c (c.role)}
+							<li class="flex min-h-10 w-full items-center justify-between gap-4 rounded-sm px-2 py-1">
+								<span class="text-sm text-text-subdued">{c.role}</span>
+								<span class="text-sm text-white">{c.name}</span>
 							</li>
 						{/each}
 					</ul>

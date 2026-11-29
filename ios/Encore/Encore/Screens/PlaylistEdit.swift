@@ -60,7 +60,7 @@ struct EditPlaylistSheet: View {
                         Toggle(isOn: $isPublic) {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Public").font(Typo.font(16))
-                                Text(isPublic ? "Anyone can find it and play it on YouTube Music." : "Only you can see it.")
+                                Text(isPublic ? "Anyone can find it and play it." : "Only you can see it.")
                                     .font(Typo.font(13)).foregroundStyle(Palette.subdued)
                             }
                         }

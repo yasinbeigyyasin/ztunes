@@ -552,7 +552,7 @@ private struct ImportExportStep: View {
                         .buttonStyle(PressScale())
                         .accessibilityIdentifier("import-open-spotify")
                     }
-                    step(2, "Wait for the email", "It usually takes a few days. You can close Spotless meanwhile.", last: false) { EmptyView() }
+                    step(2, "Wait for the email", "It usually takes a few days. You can close Ztunes meanwhile.", last: false) { EmptyView() }
                     step(3, "Choose the file", "Save my_spotify_data.zip from the email to Files, then choose it below.", last: true) { EmptyView() }
                 }
                 if let e = flow.error {
@@ -740,7 +740,7 @@ private struct ImportProgressStep: View {
         VStack(spacing: 0) {
             Spacer(minLength: Space.xl)
             OnboardHeader(title: creating ? "Adding to Your Library" : "Finding your songs",
-                          line: creating ? "Almost there." : "Each song is matched on YouTube Music.", center: true)
+                          line: creating ? "Almost there." : "Each song is matched on Ztunes.", center: true)
             ZStack {
                 Circle().stroke(Palette.elevatedHighlight, lineWidth: 10)
                 Circle().trim(from: 0, to: f).stroke(Palette.accent, style: StrokeStyle(lineWidth: 10, lineCap: .round))

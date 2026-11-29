@@ -36,10 +36,10 @@
 		id === 'auto' ? THIS_DEVICE_TITLE : (list.find((d) => d.name === id)?.description ?? id);
 	const currentSub = $derived(
 		selected === 'auto'
-			? 'Spotless · System output'
+			? 'Ztunes · System output'
 			: active !== selected
-				? `Spotless · ${nameOf(selected)} unavailable, using system output`
-				: 'Spotless'
+				? `Ztunes · ${nameOf(selected)} unavailable, using system output`
+				: 'Ztunes'
 	);
 	const others = $derived([
 		...(selected !== 'auto' ? [{ name: 'auto', description: `${THIS_DEVICE_TITLE} (system output)` }] : []),
@@ -119,6 +119,6 @@
 		{/each}
 	{/if}
 	<p class="px-2 pt-8 text-sm text-text-subdued">
-		Spotless plays on {THIS_DEVICE}. Pick the speakers or headphones the sound should come out of.
+		Ztunes plays on {THIS_DEVICE}. Pick the speakers or headphones the sound should come out of.
 	</p>
 </div>

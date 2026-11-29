@@ -62,7 +62,7 @@
 	{:else if !data}
 		<Skeleton variant="row" count={4} />
 	{:else if !data.sections.length}
-		<p class="text-sm text-text-subdued">YouTube Music has no credits for this song.</p>
+		<p class="text-sm text-text-subdued">No credits available for this song.</p>
 	{:else}
 		<div class="flex flex-col gap-6" data-testid="credits">
 			{#each data.sections as g (g.title)}

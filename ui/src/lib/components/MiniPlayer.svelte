@@ -151,7 +151,7 @@
 		<div class="flex h-full flex-col items-center justify-center gap-2 p-4 text-center">
 			<Icon icon={MusicNotesIcon} size={32} class="text-text-subdued" />
 			<p class="text-sm text-text-subdued">Nothing playing</p>
-			<button class="text-sm font-bold hover:underline" onclick={back}>Back to Spotless</button>
+			<button class="text-sm font-bold hover:underline" onclick={back}>Back to Ztunes</button>
 		</div>
 	{:else if bar}
 		<div class="flex h-full items-center gap-3 pr-3">
@@ -200,7 +200,7 @@
 				<button class={btn} aria-label="Bar miniplayer" title="Bar miniplayer" onclick={() => setBar(true)}>
 					<Icon icon={RowsIcon} size={16} />
 				</button>
-				<button class={btn} aria-label="Close miniplayer" title="Back to Spotless" onclick={back}>
+				<button class={btn} aria-label="Close miniplayer" title="Back to Ztunes" onclick={back}>
 					<Icon icon={XIcon} size={16} />
 				</button>
 			</div>

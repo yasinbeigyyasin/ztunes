@@ -1,6 +1,6 @@
 # Builds the iPhone app (ios/Encore) for the App Store and uploads it to App Store Connect, where it
 # shows up in TestFlight once Apple has processed it (usually 5-30 minutes after the run).
-# The same archive, unsigned, becomes Spotless.ipa for sideloading (SideStore / AltStore): published
+# The same archive, unsigned, becomes Ztunes.ipa for sideloading (SideStore / AltStore): published
 # on a GitHub pre-release named after the tag, with altstore.json (never the Mac "latest" release).
 #
 # Start it by pushing a tag:  git tag ios-v1.0.4-15 && git push origin ios-v1.0.4-15
@@ -73,7 +73,7 @@ jobs:
           {
             echo "ENCORE_CACHE=$RUNNER_TEMP/encore-cache"
             echo "SPM_DIR=$RUNNER_TEMP/spm"
-            echo "ARCHIVE=$RUNNER_TEMP/Spotless.xcarchive"
+            echo "ARCHIVE=$RUNNER_TEMP/Ztunes.xcarchive"
             echo "EXPORT_DIR=$RUNNER_TEMP/export"
             echo "KEYS=$RUNNER_TEMP/keys"
           } >> "$GITHUB_ENV"
@@ -282,7 +282,7 @@ jobs:
           set -euo pipefail
           STAGE="$RUNNER_TEMP/ipa"
           rm -rf "$STAGE"; mkdir -p "$STAGE/Payload"
-          APP="$STAGE/Payload/Spotless.app"
+          APP="$STAGE/Payload/Ztunes.app"
           ditto "$ARCHIVE/Products/Applications/Encore.app" "$APP"
           rm -f "$APP/embedded.mobileprovision"
           find "$APP" -name _CodeSignature -type d -prune -exec rm -rf {} +
@@ -293,10 +293,10 @@ jobs:
           done < <(find "$APP" -type f -perm -u+x -print0)
           echo "removed $n signatures"
           if codesign -d "$APP" >/dev/null 2>&1; then echo "::error::$APP is still signed"; exit 1; fi
-          IPA="$RUNNER_TEMP/Spotless.ipa"
+          IPA="$RUNNER_TEMP/Ztunes.ipa"
           rm -f "$IPA"
           (cd "$STAGE" && zip -qry -X "$IPA" Payload)
-          echo "Spotless.ipa: $(du -h "$IPA" | cut -f1)"
+          echo "Ztunes.ipa: $(du -h "$IPA" | cut -f1)"
           {
             echo "IPA=$IPA"
             echo "IPA_APP=$APP"
@@ -324,13 +324,13 @@ jobs:
           cat "$RUNNER_TEMP/export.log"
           [ "$status" -eq 0 ] || { echo "::error::export/upload failed (see above; a signing or permission error means the API key's role is too low, docs/RELEASING.md)"; exit 1; }
           {
-            echo "### Spotless for iPhone $VERSION ($BUILD) uploaded to App Store Connect"
+            echo "### Ztunes for iPhone $VERSION ($BUILD) uploaded to App Store Connect"
             echo "Bundle \`$BUNDLE_ID\`${TAG:+, tag \`$TAG\`}. It appears in TestFlight once Apple has processed it."
           } >> "$GITHUB_STEP_SUMMARY"
           echo "uploaded $VERSION build $BUILD"
 
       # One pre-release per iOS tag on this repo, never "latest" (releases/latest stays the Mac
-      # DMG): Spotless.ipa, Spotless-<version>-<build>.ipa and altstore.json (the AltStore/SideStore
+      # DMG): Ztunes.ipa, Ztunes-<version>-<build>.ipa and altstore.json (the AltStore/SideStore
       # source for this build; opena.tech/spotless/altstore.json serves the newest one). Safe to
       # re-run: existing assets are replaced.
       - name: Publish the IPA to GitHub (sideloading)
@@ -342,21 +342,21 @@ jobs:
           set -euo pipefail
           OUT="$RUNNER_TEMP/sideload"
           rm -rf "$OUT"; mkdir -p "$OUT"
-          NAMED="Spotless-$VERSION-$BUILD.ipa"
-          cp "$IPA" "$OUT/Spotless.ipa"
+          NAMED="Ztunes-$VERSION-$BUILD.ipa"
+          cp "$IPA" "$OUT/Ztunes.ipa"
           cp "$IPA" "$OUT/$NAMED"
           ruby scripts/ci/altstore-source.rb "$IPA_APP" "$IPA" \
             "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$NAMED" > "$OUT/altstore.json"
-          ASSETS=("$OUT/Spotless.ipa" "$OUT/$NAMED" "$OUT/altstore.json")
-          NOTES="Spotless for iPhone $VERSION ($BUILD), unsigned for sideloading (iOS 17+).
+          ASSETS=("$OUT/Ztunes.ipa" "$OUT/$NAMED" "$OUT/altstore.json")
+          NOTES="Ztunes for iPhone $VERSION ($BUILD), unsigned for sideloading (iOS 17+).
 
-          Install with SideStore or AltStore: add the source https://opena.tech/spotless/altstore.json and tap Install, or open Spotless.ipa in either. With a free Apple ID the app is re-signed every 7 days (both tools refresh it on their own). The Mac app is in the latest release."
+          Install with SideStore or AltStore: add the source https://opena.tech/spotless/altstore.json and tap Install, or open Ztunes.ipa in either. With a free Apple ID the app is re-signed every 7 days (both tools refresh it on their own). The Mac app is in the latest release."
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${ASSETS[@]}" --clobber
             gh release edit "$TAG" --prerelease --latest=false
           else
             gh release create "$TAG" "${ASSETS[@]}" --verify-tag --prerelease --latest=false \
-              --title "Spotless for iPhone $VERSION ($BUILD)" --notes "$NOTES"
+              --title "Ztunes for iPhone $VERSION ($BUILD)" --notes "$NOTES"
           fi
           {
             echo "### Sideload IPA published"
@@ -369,8 +369,8 @@ jobs:
         if: always() && steps.ipa.outcome == 'success' && (env.TAG == '' || steps.publish.outcome == 'failure')
         uses: actions/upload-artifact@v4
         with:
-          name: Spotless-ipa
-          path: ${{ runner.temp }}/Spotless.ipa
+          name: Ztunes-ipa
+          path: ${{ runner.temp }}/Ztunes.ipa
           retention-days: 7
 
       - name: Sideload IPA missing

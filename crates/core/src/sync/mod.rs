@@ -10,7 +10,7 @@
 //! - this file: the group state, the engine loop and the commands both bridges call.
 
 pub mod crypto;
-#[cfg(not(target_os = "ios"))]
+#[cfg(not(any(target_os = "ios", target_os = "android")))]
 mod mdns;
 pub mod net;
 pub mod relay;
@@ -129,7 +129,7 @@ pub fn upsert_peer(conn: &Connection, dev: &str, name: Option<&str>, platform: O
 }
 
 pub fn device_name() -> String {
-    if cfg!(target_os = "ios") {
+    if cfg!(any(target_os = "ios", target_os = "android")) {
         return "iPhone".into();
     }
     let h = gethostname::gethostname().to_string_lossy().into_owned();
@@ -138,7 +138,7 @@ pub fn device_name() -> String {
 }
 
 pub fn platform() -> &'static str {
-    if cfg!(target_os = "ios") {
+    if cfg!(any(target_os = "ios", target_os = "android")) {
         "ios"
     } else if cfg!(target_os = "macos") {
         "mac"
@@ -184,7 +184,7 @@ pub struct Engine {
     kick: tokio::sync::Notify,
     on_applied: Mutex<Option<AppliedHook>>,
     server: Mutex<Option<tokio::task::JoinHandle<()>>>,
-    #[cfg(not(target_os = "ios"))]
+    #[cfg(not(any(target_os = "ios", target_os = "android")))]
     mdns: Mutex<Option<mdns::Mdns>>,
 }
 
@@ -201,7 +201,7 @@ impl Engine {
             kick: tokio::sync::Notify::new(),
             on_applied: Mutex::new(None),
             server: Mutex::new(None),
-            #[cfg(not(target_os = "ios"))]
+            #[cfg(not(any(target_os = "ios", target_os = "android")))]
             mdns: Mutex::new(None),
         })
     }
@@ -618,7 +618,7 @@ impl Engine {
 
     /// Advertise (paired or pairing) or stop advertising, and browse for the group's peers.
     fn refresh_mdns(&self) {
-        #[cfg(not(target_os = "ios"))]
+        #[cfg(not(any(target_os = "ios", target_os = "android")))]
         {
             if self.host.is_none() {
                 return; // tests: no multicast
@@ -720,7 +720,7 @@ pub async fn sync_join(code: Option<String>, qr: Option<String>, host: Option<St
     if let Some(h) = host.filter(|h| !h.is_empty()) {
         addrs.insert(0, net::join_addr(&h, port.unwrap_or(LAN_PORT)));
     }
-    #[cfg(not(target_os = "ios"))]
+    #[cfg(not(any(target_os = "ios", target_os = "android")))]
     if addrs.is_empty() {
         addrs = mdns::find_pairing_hosts(Duration::from_secs(4)).await;
     }

@@ -92,15 +92,13 @@
 	--color-on-accent: #000000;
 
 	/* ---------- Colour: accent & status ---------- */
-	/* Spotless brand pink (scripts/brand/final.py PINK) — the ONE accent; everything else references
-	   these. Hover = 12% toward white, press = 12% toward black. Black text sits on it (≈5.9:1;
-	   white would be ≈3.6:1). As text on #121212 the base is ≈5.3:1, but on raised surfaces
-	   (#1f1f1f/#282828) it drops toward 4:1, so words in the accent use --color-accent-text. */
-	--color-accent: #ff2d7a;
-	--color-accent-hover: #ff468a;
-	--color-accent-press: #e0286b;
-	--color-accent-text: #ff4f8f;
-	--color-accent-tile: #5a0e30;
+	/* Ztunes brand red — warm, muted crimson; the ONE accent; everything else references
+	   these. Hover = 12% toward white, press = 12% toward black. */
+	--color-accent: #d94c4c;
+	--color-accent-hover: #e06363;
+	--color-accent-press: #bf3f3f;
+	--color-accent-text: #e66767;
+	--color-accent-tile: #521818;
 	--color-negative: #ed2c3f;
 	--color-warning: #ffa42b;
 	--color-announcement: #1278f2;

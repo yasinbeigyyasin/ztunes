@@ -151,7 +151,7 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var app
 
     private let rows: [(SettingsPage, String, String)] = [
-        (.account, "user-circle", "YouTube account • Import • Export library"),
+        (.account, "user-circle", "Account • Import • Export library"),
         (.contentDisplay, "device-mobile", "Explicit content • Unplayable songs"),
         (.playback, "play-circle", "Crossfade • Autoplay • Equalizer"),
         (.podcasts, "microphone", "Skip sponsors • Ad-free episodes • OPML"),
@@ -194,7 +194,7 @@ struct SettingsView: View {
 @MainActor func profileSubtitle(_ app: AppModel) -> String {
     guard app.account.signedIn else { return "Local profile" }
     let a = app.account.account
-    return a.handle ?? a.email ?? "YouTube account"
+    return a.handle ?? a.email ?? "Account"
 }
 
 // MARK: avatar side menu

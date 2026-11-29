@@ -425,7 +425,7 @@
 						<div class="flex items-center gap-3 text-text-subdued">
 							<span>Save playlists</span>
 							<Pill variant="chip" selected={where === 'device'} onclick={() => (where = 'device')}>On {THIS_DEVICE}</Pill>
-							<Pill variant="chip" selected={where === 'account'} onclick={() => (where = 'account')}>On YouTube Music</Pill>
+							<Pill variant="chip" selected={where === 'account'} onclick={() => (where = 'account')}>On your account</Pill>
 						</div>
 					{/if}
 				</div>
@@ -526,7 +526,7 @@
 					{#each job.results as r (r.id)}
 						<div class="flex h-16 items-center gap-3 rounded-sm px-2 hover:bg-bg-tinted">
 							{#if r.id === api.LIKED_ID}
-								<div class="grid size-12 shrink-0 place-items-center rounded-sm bg-[linear-gradient(135deg,#ff2d7a,#6a1b9a)] text-white"><Icon icon={HeartIcon} size={20} fill /></div>
+								<div class="grid size-12 shrink-0 place-items-center rounded-sm bg-[linear-gradient(135deg,#d94c4c,#6e1d26)] text-white"><Icon icon={HeartIcon} size={20} fill /></div>
 							{:else if r.kind === 'history'}
 								<div class="grid size-12 shrink-0 place-items-center rounded-sm bg-bg-elevated-highlight text-white"><Icon icon={ClockCounterClockwiseIcon} size={20} /></div>
 							{:else}

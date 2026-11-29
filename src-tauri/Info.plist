@@ -5,7 +5,7 @@
 <plist version="1.0">
 <dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Spotless finds your other devices on this Wi-Fi to link them.</string>
+	<string>Ztunes finds your other devices on this Wi-Fi to link them.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_spotless-sync._tcp</string>

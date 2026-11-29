@@ -42,12 +42,12 @@ enum Palette {
     // hard-codes it. Hover = 12% toward white, press = 12% toward black. Black sits on it (~5.9:1;
     // white would be ~3.6:1). As words on dark surfaces use `accentText`: the base is ~5.3:1 on
     // #121212 but drops toward 4:1 on the raised #1f1f1f/#282828 sheets and cards.
-    static let accent = Color(hex: "#ff2d7a")
-    static let accentHover = Color(hex: "#ff468a")
-    static let accentPress = Color(hex: "#e0286b")
-    static let accentText = Color(hex: "#ff4f8f")
+    static let accent = Color(hex: "#d94c4c")
+    static let accentHover = Color(hex: "#e06363")
+    static let accentPress = Color(hex: "#bf3f3f")
+    static let accentText = Color(hex: "#e66767")
     /// Deep brand tile behind an accent glyph (Your Episodes).
-    static let accentTile = Color(hex: "#5a0e30")
+    static let accentTile = Color(hex: "#521818")
     static let accentTileDeep = Color(hex: "#33071b")
     /// Semantic "went up" (chart trends): deliberately not the brand, so it can't be confused with
     /// the red "down" arrow.
@@ -57,7 +57,7 @@ enum Palette {
     // progress
     static let progressTrack = Color.white.opacity(0.3)
     static let border = Color.white.opacity(0.10)
-    static let likedCover = LinearGradient(colors: [Color(hex: "#ff2d7a"), Color(hex: "#6a1b9a")],
+    static let likedCover = LinearGradient(colors: [Color(hex: "#d94c4c"), Color(hex: "#6e1d26")],
                                            startPoint: .topLeading, endPoint: .bottomTrailing)
     static let likedHeader = Color(red: 80 / 255, green: 56 / 255, blue: 160 / 255)
 }

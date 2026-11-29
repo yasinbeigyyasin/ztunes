@@ -32,11 +32,36 @@ const REFRESH_COOLDOWN: Duration = Duration::from_secs(5 * 60);
 /// WebKitGTK and WKWebView are WebKit engines, so a macOS Safari UA is the most
 /// internally-consistent spoof and the least likely to trip Google's "this browser may not be
 /// secure" block. **Tune here** if Google rejects it — this is the fragile part (context/15 Path A).
-#[cfg(not(target_os = "windows"))]
+#[cfg(not(any(target_os = "windows", target_os = "android")))]
 const LOGIN_UA: Option<&str> = Some(
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 \
      (KHTML, like Gecko) Version/17.4.1 Safari/605.1.15",
 );
+
+/// Android WebView is Chromium, and its default UA includes `; wv)` and `Version/4.0`, which
+/// Google's sign-in page explicitly blocks with "This browser or app may not be secure". Using a
+/// standard Android Chrome UA (without `; wv)`) avoids that block while remaining consistent with
+/// Chromium client hints.
+#[cfg(target_os = "android")]
+const LOGIN_UA: Option<&str> = Some(
+    "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 \
+     (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+);
+
+/// Block schemes and Google Play URLs that would bounce the user out of the in-app sign-in flow
+/// into Google Play Store or an external app prompt.
+fn is_blocked_login_navigation(url: &tauri::Url) -> bool {
+    let scheme = url.scheme();
+    if matches!(scheme, "intent" | "market" | "vnd.youtube" | "youtube" | "youtubemusic") {
+        return true;
+    }
+    if let Some(host) = url.host_str() {
+        if host.eq_ignore_ascii_case("play.google.com") {
+            return true;
+        }
+    }
+    false
+}
 
 /// Windows is WebView2, a Chromium engine, and overriding its UA does not touch the client hints it
 /// sends: `Sec-CH-UA` still announces Edge and `Sec-CH-UA-Platform` still says Windows. A macOS
@@ -110,38 +135,49 @@ pub fn open_login(app: AppHandle, state: Arc<AppState>, add_account: bool) {
         let (tx, nudge) = tokio::sync::mpsc::unbounded_channel::<()>();
         let tx2 = tx.clone();
         let builder = WebviewWindowBuilder::new(&app2, LOGIN_LABEL, WebviewUrl::External(url))
-            .title("Sign in to YouTube Music · Spotless")
-            .inner_size(LOGIN_SIZE.0, LOGIN_SIZE.1)
-            .skip_taskbar(true)
-            .minimizable(false)
+            .title("Sign in · Ztunes")
             .on_page_load(move |_w, _payload| {
                 let _ = tx.send(());
             })
-            .on_navigation(move |_url| {
+            .on_navigation(move |url| {
+                if is_blocked_login_navigation(url) {
+                    tracing::info!(%url, "blocked external/play-store navigation during sign-in");
+                    return false;
+                }
                 let _ = tx2.send(());
                 true
             });
+        #[cfg(not(mobile))]
+        let builder = builder
+            .inner_size(LOGIN_SIZE.0, LOGIN_SIZE.1)
+            .skip_taskbar(true)
+            .minimizable(false);
         let builder = match LOGIN_UA {
             Some(ua) => builder.user_agent(ua),
             None => builder,
         };
-        let main = app2.get_webview_window("main").filter(|m| m.is_visible().unwrap_or(false));
-        let builder = match main {
-            Some(main) => {
-                let builder = match centred_on(&main) {
-                    Some((x, y)) => builder.position(x, y),
-                    None => builder.center(),
-                };
-                match builder.parent(&main) {
-                    Ok(b) => b,
-                    Err(e) => {
-                        let _ = app2
-                            .emit("login-error", format!("Couldn't open the sign-in window: {e}"));
-                        return;
+        #[cfg(not(mobile))]
+        let builder = {
+            let main = app2.get_webview_window("main").filter(|m| m.is_visible().unwrap_or(false));
+            match main {
+                Some(main) => {
+                    let builder = match centred_on(&main) {
+                        Some((x, y)) => builder.position(x, y),
+                        None => builder.center(),
+                    };
+                    match builder.parent(&main) {
+                        Ok(b) => b,
+                        Err(e) => {
+                            let _ = app2.emit(
+                                "login-error",
+                                format!("Couldn't open the sign-in window: {e}"),
+                            );
+                            return;
+                        }
                     }
                 }
+                None => builder.center(),
             }
-            None => builder.center(),
         };
         match crate::http::proxied(builder).build() {
             Ok(win) => {

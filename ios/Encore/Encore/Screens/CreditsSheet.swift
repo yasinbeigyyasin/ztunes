@@ -92,7 +92,7 @@ struct CreditsSheet: View {
     @ViewBuilder private var content: some View {
         if let credits {
             if credits.sections.isEmpty {
-                Text("YouTube Music has no credits for this song.").font(Typo.font(14)).foregroundStyle(Palette.subdued)
+                Text("No credits available for this song.").font(Typo.font(14)).foregroundStyle(Palette.subdued)
             } else {
                 VStack(alignment: .leading, spacing: Space.xl) {
                     ForEach(Array(credits.sections.enumerated()), id: \.offset) { _, s in

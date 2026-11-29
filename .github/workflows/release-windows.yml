@@ -1,8 +1,8 @@
 # Builds the Windows app (x64 NSIS installer) from the same source as the Mac app, checks it starts,
 # and on a release tag attaches it to that tag's GitHub Release next to the Mac DMG:
-#   Spotless-Setup.exe              stable name, what the website links to
-#   Spotless-<version>-Setup.exe    versioned copy; the updater entry points here
-#   Spotless-<version>-Setup.exe.sig
+#   Ztunes-Setup.exe              stable name, what the website links to
+#   Ztunes-<version>-Setup.exe    versioned copy; the updater entry points here
+#   Ztunes-<version>-Setup.exe.sig
 # and adds `windows-x86_64` to the release's latest.json, so installed copies auto-update.
 #
 # Start it by pushing a tag (v*, together with release-mac.yml), or from the Actions tab:
@@ -80,7 +80,7 @@ jobs:
             fi
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          echo "building Spotless $VERSION for Windows${TAG:+ (release $TAG)}"
+          echo "building Ztunes $VERSION for Windows${TAG:+ (release $TAG)}"
 
       - uses: pnpm/action-setup@v4
         with:
@@ -108,7 +108,7 @@ jobs:
 
       # The dev package has the DLL and a MinGW import lib MSVC cannot use, so build mpv.lib from the
       # DLL's export table. The DLL is also a bundle resource (tauri.windows.conf.json), installed
-      # next to Spotless.exe.
+      # next to Ztunes.exe.
       - name: libmpv import library
         shell: pwsh
         run: |
@@ -164,7 +164,7 @@ jobs:
       # next to the exe): .github/windows-exe-imports.txt.
       - name: Import table
         shell: pwsh
-        run: ./scripts/check-windows-imports.ps1 -Exe target/release/Spotless.exe
+        run: ./scripts/check-windows-imports.ps1 -Exe target/release/Ztunes.exe
 
       # Starts the built app on the runner's desktop (an interactive session with a display) with a
       # throwaway profile, checks it is still running after 25 s, and keeps a screenshot and its log.
@@ -176,7 +176,7 @@ jobs:
           Copy-Item src-tauri\libmpv-2.dll target\release\ -Force
           $env:APPDATA = "$env:RUNNER_TEMP\appdata"; $env:LOCALAPPDATA = "$env:RUNNER_TEMP\localappdata"
           New-Item -ItemType Directory -Force -Path $env:APPDATA, $env:LOCALAPPDATA | Out-Null
-          $p = Start-Process -FilePath target\release\Spotless.exe -PassThru `
+          $p = Start-Process -FilePath target\release\Ztunes.exe -PassThru `
             -RedirectStandardOutput "$out\stdout.txt" -RedirectStandardError "$out\stderr.txt"
           Start-Sleep -Seconds 25
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
@@ -187,9 +187,9 @@ jobs:
           $alive = -not $p.HasExited
           Get-ChildItem -Recurse $env:APPDATA, $env:LOCALAPPDATA -Include *.log -ErrorAction SilentlyContinue |
             ForEach-Object { Copy-Item $_.FullName $out -Force }
-          if ($alive) { Write-Host "Spotless is running after 25 s (pid $($p.Id))"; Stop-Process -Id $p.Id -Force }
+          if ($alive) { Write-Host "Ztunes is running after 25 s (pid $($p.Id))"; Stop-Process -Id $p.Id -Force }
           Get-Content "$out\stderr.txt" -Tail 40 -ErrorAction SilentlyContinue
-          if (-not $alive) { throw "Spotless exited early with code $($p.ExitCode)" }
+          if (-not $alive) { throw "Ztunes exited early with code $($p.ExitCode)" }
 
       - name: Name the installer
         shell: bash
@@ -197,9 +197,9 @@ jobs:
           set -euo pipefail
           D="$RUNNER_TEMP/dist"; mkdir -p "$D"
           EXE="$(ls target/release/bundle/nsis/*-setup.exe | head -1)"
-          cp "$EXE" "$D/Spotless-$VERSION-Setup.exe"
-          cp "$EXE" "$D/Spotless-Setup.exe"
-          [ -f "$EXE.sig" ] && cp "$EXE.sig" "$D/Spotless-$VERSION-Setup.exe.sig"
+          cp "$EXE" "$D/Ztunes-$VERSION-Setup.exe"
+          cp "$EXE" "$D/Ztunes-Setup.exe"
+          [ -f "$EXE.sig" ] && cp "$EXE.sig" "$D/Ztunes-$VERSION-Setup.exe.sig"
           ls -la "$D"
           echo "DIST=$D" >> "$GITHUB_ENV"
 
@@ -208,13 +208,13 @@ jobs:
       # SIGNPATH_PROJECT_SLUG, SIGNPATH_POLICY_SLUG (release-signing), then uncomment. SignPath signs the
       # NSIS installer this job built; the Tauri updater signature (.sig) is then made again over the
       # signed file, because signing changes its bytes:
-      #   ui/node_modules/.bin/tauri signer sign -k "$TAURI_SIGNING_PRIVATE_KEY" -p "$TAURI_SIGNING_PRIVATE_KEY_PASSWORD" "$DIST/Spotless-$VERSION-Setup.exe"
+      #   ui/node_modules/.bin/tauri signer sign -k "$TAURI_SIGNING_PRIVATE_KEY" -p "$TAURI_SIGNING_PRIVATE_KEY_PASSWORD" "$DIST/Ztunes-$VERSION-Setup.exe"
       #
       # - id: unsigned
       #   uses: actions/upload-artifact@v4
       #   with:
       #     name: unsigned-installer
-      #     path: ${{ runner.temp }}/dist/Spotless-${{ env.VERSION }}-Setup.exe
+      #     path: ${{ runner.temp }}/dist/Ztunes-${{ env.VERSION }}-Setup.exe
       # - uses: signpath/github-action-submit-signing-request@v1
       #   with:
       #     api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -230,17 +230,17 @@ jobs:
       #     TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
       #     TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
       #   run: |
-      #     cp "$RUNNER_TEMP/signed/Spotless-$VERSION-Setup.exe" "$DIST/Spotless-$VERSION-Setup.exe"
-      #     cp "$DIST/Spotless-$VERSION-Setup.exe" "$DIST/Spotless-Setup.exe"
-      #     ./ui/node_modules/.bin/tauri signer sign "$DIST/Spotless-$VERSION-Setup.exe"
-      #     mv "$DIST/Spotless-$VERSION-Setup.exe.sig" "$DIST/Spotless-$VERSION-Setup.exe.sig"
+      #     cp "$RUNNER_TEMP/signed/Ztunes-$VERSION-Setup.exe" "$DIST/Ztunes-$VERSION-Setup.exe"
+      #     cp "$DIST/Ztunes-$VERSION-Setup.exe" "$DIST/Ztunes-Setup.exe"
+      #     ./ui/node_modules/.bin/tauri signer sign "$DIST/Ztunes-$VERSION-Setup.exe"
+      #     mv "$DIST/Ztunes-$VERSION-Setup.exe.sig" "$DIST/Ztunes-$VERSION-Setup.exe.sig"
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Spotless-${{ env.VERSION }}-windows
+          name: Ztunes-${{ env.VERSION }}-windows
           path: |
-            ${{ runner.temp }}/dist/Spotless-Setup.exe
+            ${{ runner.temp }}/dist/Ztunes-Setup.exe
             ${{ runner.temp }}/smoke/
           retention-days: 7
           if-no-files-found: warn
@@ -258,10 +258,10 @@ jobs:
             [ "$i" -lt 160 ] || { echo "::error::release $TAG with latest.json never appeared"; exit 1; }
             echo "waiting for the $TAG release (release-mac.yml)… ($i)"; sleep 60
           done
-          SIG="$DIST/Spotless-$VERSION-Setup.exe.sig"
+          SIG="$DIST/Ztunes-$VERSION-Setup.exe.sig"
           [ -s "$SIG" ] || { echo "::error::no updater signature (TAURI_SIGNING_PRIVATE_KEY)"; exit 1; }
-          gh release upload "$TAG" "$DIST/Spotless-$VERSION-Setup.exe" "$DIST/Spotless-Setup.exe" "$SIG" --clobber
-          URL="https://github.com/$GH_REPO/releases/download/$TAG/Spotless-$VERSION-Setup.exe"
+          gh release upload "$TAG" "$DIST/Ztunes-$VERSION-Setup.exe" "$DIST/Ztunes-Setup.exe" "$SIG" --clobber
+          URL="https://github.com/$GH_REPO/releases/download/$TAG/Ztunes-$VERSION-Setup.exe"
           for attempt in 1 2 3 4 5; do
             rm -rf m c; gh release download "$TAG" --pattern latest.json --dir m
             [ "$(jq -r .version m/latest.json)" = "$VERSION" ] || { echo "::error::latest.json is not for $VERSION"; exit 1; }
@@ -275,4 +275,4 @@ jobs:
             fi
             [ "$attempt" -lt 5 ] || { echo "::error::windows-x86_64 kept being overwritten in latest.json"; exit 1; }
           done
-          echo "### Spotless $VERSION for Windows attached to $TAG" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Ztunes $VERSION for Windows attached to $TAG" >> "$GITHUB_STEP_SUMMARY"

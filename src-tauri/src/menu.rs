@@ -68,23 +68,23 @@ pub fn build(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
     let version = app.package_info().version.to_string();
     let about = PredefinedMenuItem::about(
         app,
-        Some("About Spotless"),
+        Some("About Ztunes"),
         Some(
             AboutMetadataBuilder::new()
-                .name(Some("Spotless"))
+                .name(Some("Ztunes"))
                 .version(Some(version))
+                .authors(Some(vec!["Yasin Beigy".to_string()]))
                 .comments(Some(
-                    "A free, open-source, ad-free music player.\n\
-                     Based on Limusic by SimoHypers (github.com/SimoHypers/limusic).",
+                    "Developer: Yasin Beigy\n\
+                     Designer: Yasin Beigy",
                 ))
                 .license(Some("GPL-3.0-or-later"))
-                .website(Some(HELP_URL))
                 .build(),
         ),
     )?;
     let sep = || PredefinedMenuItem::separator(app);
 
-    let app_menu = SubmenuBuilder::new(app, "Spotless")
+    let app_menu = SubmenuBuilder::new(app, "Ztunes")
         .item(&about)
         .item(&item(app, "check-updates", "Check for Updates…", None)?)
         .item(&sep()?)
@@ -92,11 +92,11 @@ pub fn build(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
         .item(&sep()?)
         .item(&PredefinedMenuItem::services(app, None)?)
         .item(&sep()?)
-        .item(&PredefinedMenuItem::hide(app, Some("Hide Spotless"))?)
+        .item(&PredefinedMenuItem::hide(app, Some("Hide Ztunes"))?)
         .item(&PredefinedMenuItem::hide_others(app, None)?)
         .item(&PredefinedMenuItem::show_all(app, None)?)
         .item(&sep()?)
-        .item(&PredefinedMenuItem::quit(app, Some("Quit Spotless"))?)
+        .item(&PredefinedMenuItem::quit(app, Some("Quit Ztunes"))?)
         .build()?;
 
     // stream: wave2. Spotify's File › Offline Mode: a check item on the downloads setting (the
@@ -169,7 +169,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
         .item(&PredefinedMenuItem::maximize(app, Some("Zoom"))?)
         .item(&sep()?)
         .item(&item(app, "mini-player", "Mini Player", Some("Alt+Cmd+M"))?)
-        .item(&item(app, "show-main", "Spotless", Some("Alt+Cmd+1"))?)
+        .item(&item(app, "show-main", "Ztunes", Some("Alt+Cmd+1"))?)
         .item(&sep()?)
         .item(&PredefinedMenuItem::bring_all_to_front(app, None)?)
         .build()?;
@@ -177,7 +177,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
     let help = SubmenuBuilder::new(app, "Help")
         .item(&item(app, "shortcuts", "Keyboard Shortcuts", Some("Cmd+/"))?)
         .item(&sep()?)
-        .item(&item(app, "help-site", "Spotless Help", None)?)
+        .item(&item(app, "help-site", "Ztunes Help", None)?)
         .item(&item(app, "report-issue", "Report an Issue…", None)?)
         .build()?;
 

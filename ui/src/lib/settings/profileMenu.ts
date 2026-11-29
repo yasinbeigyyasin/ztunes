@@ -14,7 +14,7 @@ import { W } from '$lib/devices';
 export function profileMenuEntries(): MenuEntry[] {
 	const account = auth.account;
 	return [
-		{ type: 'heading', label: account?.signedIn && account.name ? `Spotless · ${account.name}` : 'Spotless · Local profile' },
+		{ type: 'heading', label: account?.signedIn && account.name ? `Ztunes · ${account.name}` : 'Ztunes · Local profile' },
 		{ label: 'Listening stats', onSelect: () => goto('/stats') },
 		{ label: 'Recently played', onSelect: () => goto('/history') },
 		{ label: 'Import from Spotify', onSelect: importFromSpotify },
@@ -24,8 +24,8 @@ export function profileMenuEntries(): MenuEntry[] {
 		{ label: 'Settings', hint: combo('⌘,'), onSelect: () => goSettings() },
 		{ type: 'separator' },
 		account?.signedIn
-			? { label: 'Sign out of YouTube Music', onSelect: () => api.signOut() }
-			: { label: 'Sign in to YouTube Music', onSelect: () => startSignIn() }
+			? { label: 'Sign out', onSelect: () => api.signOut() }
+			: { label: 'Sign in', onSelect: () => startSignIn() }
 	];
 }
 

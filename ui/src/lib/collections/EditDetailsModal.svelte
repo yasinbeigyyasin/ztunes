@@ -225,7 +225,7 @@
 	</div>
 	<p class="mt-3 text-xs font-bold text-white">
 		{local
-			? `The picture you choose is copied into Spotless and stays on ${THIS_DEVICE}.`
-			: 'The picture you choose is also uploaded to your YouTube Music playlist. Make sure you have the right to use it.'}
+			? `The picture you choose is copied into Ztunes and stays on ${THIS_DEVICE}.`
+			: 'The picture you choose is also uploaded to your cloud playlist. Make sure you have the right to use it.'}
 	</p>
 </Modal>
