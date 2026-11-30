@@ -95,7 +95,11 @@ jobs:
           fi
 
       - name: Build Android APK (aarch64)
+<<<<<<< HEAD
         run: ./ui/node_modules/.bin/tauri android build --apk --target aarch64
+=======
+        run: ./ui/node_modules/.bin/tauri android build --apk --target aarch64 --config '{"build":{"beforeBuildCommand":""}}'
+>>>>>>> 846ca01 (Skip beforeBuildCommand in tauri android build since UI is already built)
 
       - name: Stage APK
         shell: bash
